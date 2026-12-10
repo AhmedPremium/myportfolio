@@ -7,3 +7,42 @@ html, body {
 }
 
 /* Keep this file lightweight; most styles use Tailwind via CDN */
+
+/* Crisp fallback and visible focus, independent of the optical renderer. */
+.portfolio-glass {
+  isolation: isolate;
+}
+.portfolio-glass button:focus-visible,
+button.portfolio-glass:focus-visible {
+  outline: 2px solid #237aed;
+  outline-offset: 3px;
+}
+.portfolio-glass[data-glass-tone='light'] {
+  color: #121827;
+}
+.portfolio-glass[data-glass-tone='dark'] {
+  color: #f7f9fe;
+}
+.portfolio-glass button[aria-current='page'] {
+  font-weight: 700;
+}
+@media (prefers-contrast: more) {
+  .portfolio-glass {
+    background: #fff !important;
+    color: #111827 !important;
+    border-color: currentColor !important;
+  }
+  .dark .portfolio-glass {
+    background: #151821 !important;
+    color: #fff !important;
+  }
+  .portfolio-glass button { opacity: 1 !important; }
+}
+@media (forced-colors: active) {
+  .portfolio-glass { border: 1px solid CanvasText !important; }
+  .portfolio-glass button:focus-visible,
+  button.portfolio-glass:focus-visible { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-glass, .portfolio-glass * { animation: none !important; transition: none !important; }
+}

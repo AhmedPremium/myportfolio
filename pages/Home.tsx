@@ -1,3 +1,4 @@
+import PortfolioGlass from '../components/PortfolioGlass';
 
 import React, { useState, useEffect } from 'react';
 import logo from "./logo.png";
@@ -113,10 +114,12 @@ const Home: React.FC<{ isDark: boolean; onNavigate: (page: string) => void; onCo
               whileHover={{ scale: 1.03, y: -4 }}
               whileTap={{ scale: 0.97 }}
               onClick={onContact}
-              className={`relative w-full sm:w-auto px-8 py-3 md:px-11 md:py-4 rounded-[1rem] md:rounded-[1.6rem] font-bold text-sm md:text-base transition-all flex items-center justify-center gap-3 group overflow-hidden liquid-glass ${
+              data-glass-host=""
+              className={`portfolio-glass relative w-full sm:w-auto px-8 py-3 md:px-11 md:py-4 rounded-[1rem] md:rounded-[1.6rem] font-bold text-sm md:text-base transition-all flex items-center justify-center gap-3 group overflow-hidden liquid-glass ${
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
+              <PortfolioGlass />
               <div className="card-inner-light" />
               <MessageCircle size={18} className="opacity-60 group-hover:scale-110 group-hover:text-blue-500 transition-all duration-300" />
               <span className="relative z-10">Get in Touch</span>
